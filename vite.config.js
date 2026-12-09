@@ -3,7 +3,7 @@ import laravel from 'laravel-vite-plugin';
 
 export default defineConfig({
     server: {
-        host: '127.0.0.1', // Fuerza IPv4 para evitar el error [::1]
+        host: '127.0.0.1', // Para que funcione en local sin el error [::1]
         port: 5173,
     },
     plugins: [
@@ -12,4 +12,7 @@ export default defineConfig({
             refresh: true,
         }),
     ],
+    build: {
+        outDir: 'public/build', // Para que Render encuentre los estilos
+    }
 });
