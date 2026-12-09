@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+/* Aquí definimos los colores de Varflex para que Tailwind v4 los reconozca */
+@theme {
+  --color-varflex-blue: #0B3C8C;
+  --color-varflex-blue-dark: #082A63;
+  --color-varflex-blue-light: #E0E9F8;
+  --color-varflex-green: #10B981;
+  --color-varflex-green-dark: #059669;
+  --color-varflex-green-light: #D1FAE5;
+}
