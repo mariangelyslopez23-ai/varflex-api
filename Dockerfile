@@ -33,10 +33,4 @@ RUN composer install --no-dev --optimize-autoloader
 # Permisos
 RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 
-# 🔥 FORZAR CACHÉ DE LARAVEL EN PRODUCCIÓN 🔥
-# Esto le dice a Laravel que busque los estilos en /build y no en localhost
-RUN php artisan config:cache && \
-    php artisan route:cache && \
-    php artisan view:cache
-
 EXPOSE 80
