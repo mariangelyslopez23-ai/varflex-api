@@ -7,12 +7,15 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
+use OwenIt\Auditing\Contracts\Auditable; // 👈 Agrega
+use OwenIt\Auditing\Auditable as AuditableTrait; // 👈 Agrega
 
-class User extends Authenticatable
+class User extends Authenticatable implements Auditable // 👈 implements
 {
     use HasApiTokens, HasFactory, Notifiable, HasRoles;
+     use AuditableTrait; // 👈 Agrega
 
-    protected $fillable = ['name', 'email', 'password', 'activo'];
+    protected $fillable = ['cedula', 'name', 'apellido', 'email', 'telefono', 'password', 'activo'];
 
     protected $hidden = ['password', 'remember_token'];
 

@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Aquí definimos los colores de Varflex para que Tailwind v4 los reconozca */
+/* Colores de Varflex para Tailwind v4 */
 @theme {
   --color-varflex-blue: #0B3C8C;
   --color-varflex-blue-dark: #082A63;
@@ -8,4 +8,9 @@
   --color-varflex-green: #10B981;
   --color-varflex-green-dark: #059669;
   --color-varflex-green-light: #D1FAE5;
+}
+
+/* Eliminar scroll horizontal cuando el sidebar está colapsado */
+#sidebar.w-20 nav {
+    overflow-x: hidden;
 }

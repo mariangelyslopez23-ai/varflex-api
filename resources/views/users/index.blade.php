@@ -4,6 +4,16 @@
 @section('header', 'Gestión de Usuarios')
 
 @section('content')
+    <!-- Botón Volver Atrás -->
+    <div class="mb-6">
+        <a href="{{ url()->previous() }}" class="inline-flex items-center gap-2 bg-white hover:bg-gray-100 text-varflex-blue border-2 border-varflex-blue px-4 py-2 rounded-xl font-bold transition shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+            </svg>
+            Volver atrás
+        </a>
+    </div>
+
     <div class="mb-6 flex justify-between items-center">
         <h2 class="text-2xl font-bold text-gray-800">Lista de Usuarios</h2>
         <a href="{{ route('users.create') }}" class="bg-varflex-blue hover:bg-varflex-blue-dark text-white px-4 py-2 rounded-lg font-semibold transition shadow flex items-center gap-2">
@@ -49,13 +59,11 @@
                         </td>
                         <td class="py-4 px-6 text-center">
                             @if($user->activo)
-                                <!-- Estado: ACTIVO (Verde) -->
                                 <span class="inline-flex items-center gap-1.5 bg-green-100 text-green-700 text-xs font-bold px-3 py-1.5 rounded-full border border-green-200">
                                     <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> 
                                     Activo
                                 </span>
                             @else
-                                <!-- Estado: INHABILITADO (Rojo) -->
                                 <span class="inline-flex items-center gap-1.5 bg-red-100 text-red-700 text-xs font-bold px-3 py-1.5 rounded-full border border-red-200">
                                     <span class="w-2 h-2 rounded-full bg-red-500"></span> 
                                     Inhabilitado
@@ -64,7 +72,6 @@
                         </td>
                         <td class="py-4 px-6 text-center">
                             <div class="flex items-center justify-center gap-2">
-                                <!-- Botón Editar (Azul) -->
                                 <a href="{{ route('users.edit', $user) }}" 
                                    class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition shadow-sm" 
                                    title="Editar Usuario">
@@ -74,13 +81,11 @@
                                     Editar
                                 </a>
 
-                                <!-- Botón Habilitar/Inhabilitar -->
                                 <form action="{{ route('users.toggleStatus', $user) }}" method="POST" class="inline">
                                     @csrf
                                     @method('PATCH')
                                     
                                     @if($user->activo)
-                                        <!-- Botón para INHABILITAR (Naranja/Rojo) -->
                                         <button type="submit" 
                                                 class="inline-flex items-center gap-1.5 bg-red-500 hover:bg-red-600 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition shadow-sm" 
                                                 title="Inhabilitar Usuario"
@@ -91,7 +96,6 @@
                                             Inhabilitar
                                         </button>
                                     @else
-                                        <!-- Botón para HABILITAR (Verde) -->
                                         <button type="submit" 
                                                 class="inline-flex items-center gap-1.5 bg-green-500 hover:bg-green-600 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition shadow-sm" 
                                                 title="Habilitar Usuario">
@@ -114,7 +118,6 @@
         </table>
     </div>
     
-    <!-- Paginación -->
     <div class="mt-6">
         {{ $users->links() }}
     </div>
