@@ -21,4 +21,15 @@ RUN composer install --no-dev --optimize-autoloader
 
 RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 
+# Crear directorio para logs de Apache
+RUN mkdir -p /var/log/apache2
+
 EXPOSE 80
+
+# Script de arranque: migrar, sembrar y configurar Apache en el puerto de Render
+CMD php artisan migrate --force && \
+    php artisan db:seed --force && \
+    php artisan config:cache && \
+    php artisan route:cache && \
+    php artisan view:cache && \
+    apache2-foreground
