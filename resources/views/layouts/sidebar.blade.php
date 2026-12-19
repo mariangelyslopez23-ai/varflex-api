@@ -1,5 +1,5 @@
-<aside id="sidebar" class="w-64 bg-varflex-blue text-white flex flex-col shadow-2xl overflow-hidden transition-all duration-300 ease-in-out relative">
-    
+<!-- Sidebar -->
+<aside id="sidebar" class="hidden w-64 bg-varflex-blue text-white flex-col shadow-2xl overflow-hidden transition-all duration-300 ease-in-out fixed inset-y-0 left-0 z-50">
     <!-- Detalle Gráfico de Fondo -->
     <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M30 0l30 60H0z\' fill=\'%23ffffff\' fill-opacity=\'0.4\' fill-rule=\'evenodd\'/%3E%3C/svg%3E');"></div>
 

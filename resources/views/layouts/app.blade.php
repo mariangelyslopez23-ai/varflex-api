@@ -17,37 +17,53 @@
     @include('layouts.sidebar')
 
     <!-- Contenido Principal -->
-    <div class="flex-1 flex flex-col h-screen overflow-hidden relative">
-        
+    <div class="flex-1 flex flex-col h-screen overflow-hidden relative min-w-0">
+
         <!-- 🌟 MARCA DE AGUA GLOBAL 🌟 -->
         <div class="absolute inset-0 z-0 pointer-events-none">
-            <img src="{{ asset('marca-agua.png') }}" 
-                 alt="Marca de agua Varflex" 
-                 class="w-full h-full object-cover opacity-50"
+            <img src="{{ asset('marca-agua.png') }}"
+                 alt="Marca de agua Varflex"
+                 class="w-full h-full object-cover opacity-20 md:opacity-50"
                  onerror="this.style.display='none';">
         </div>
 
         @include('layouts.header')
 
         <!-- Área de Trabajo -->
-        <main class="flex-1 overflow-x-hidden overflow-y-auto p-4 md:p-8 z-10 bg-transparent">
+        <main class="flex-1 overflow-x-hidden overflow-y-auto p-3 sm:p-4 md:p-8 z-10 bg-transparent">
             @yield('content')
         </main>
     </div>
 
-  <script>
+    <!-- Overlay móvil para el sidebar -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-30 hidden md:hidden" onclick="toggleSidebar()"></div>
+
+    <!-- Script para el sidebar responsive -->
+    <script>
     function toggleSidebar() {
         const sidebar = document.getElementById('sidebar');
         if (!sidebar) return;
 
-        const collapsed = sidebar.classList.toggle('w-20');
-        sidebar.classList.toggle('w-64', !collapsed);
-
-        // Ocultar/mostrar textos directamente
-        document.querySelectorAll('.sidebar-text').forEach(el => {
-            el.style.display = collapsed ? 'none' : '';
-        });
+        // Si está oculto → lo mostramos como panel deslizable
+        if (sidebar.classList.contains('hidden')) {
+            sidebar.classList.remove('hidden');
+            sidebar.classList.add('flex');
+        } else {
+            sidebar.classList.add('hidden');
+            sidebar.classList.remove('flex');
+        }
     }
+
+    // En escritorio, mostrar el sidebar siempre al cargar
+    document.addEventListener('DOMContentLoaded', () => {
+        if (window.innerWidth >= 768) {
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar) {
+                sidebar.classList.remove('hidden');
+                sidebar.classList.add('flex', 'md:relative', 'md:inset-auto', 'md:z-auto');
+            }
+        }
+    });
 </script>
 
 </body>
